@@ -7,3 +7,10 @@ out
 .DS_Store
 .env
 .env.*
+
+backups/
+.wrangler/
+
+.dev.vars*
+
+*.tsbuildinfo

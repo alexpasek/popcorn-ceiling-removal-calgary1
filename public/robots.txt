@@ -1,9 +1,11 @@
 # *
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /thank-you
 
 # Host
-Host: https://popcornceilingremovalcalgary.com
+Host: https://popcorn-ceiling-removal-milton.pages.dev
 
 # Sitemaps
-Sitemap: https://popcornceilingremovalcalgary.com/sitemap.xml
+Sitemap: https://popcorn-ceiling-removal-milton.pages.dev/sitemap.xml

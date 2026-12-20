@@ -1,13 +1,11 @@
-export const metadata = { title: 'FAQ | Popcorn Ceiling Removal Calgary' };
-const QA=[
-  { q:'Do you test for asbestos?', a:'We do not test. Homes built before ~1990 may require testing by a certified lab before removal. We can refer you to local labs.' },
-  { q:'How long does removal take?', a:'Most condos/rooms: 1–2 days. Whole homes vary by size and repair needs.' },
-  { q:'Is it dusty?', a:'We use wet-scrape and dust control. Surfaces are masked; vents sealed; cleanup at the end of each day.' },
-  { q:'Do you paint the ceiling?', a:'Yes, we can prime and paint after smoothing. Ask for a bundled quote.' },
-  { q:'Are you insured?', a:'Yes—full liability insurance. COI available on request.' },
+import JsonLd from '@/components/JsonLd';
+export const metadata = { title: 'Milton Ceiling Removal Questions | Popcorn Ceiling Removal Pro', description: 'Answers about ceiling removal estimates, surface preparation, dust control, smooth finishes and painting in Milton.', alternates: { canonical: '/faq' } };
+const QA = [
+ { q: 'What affects the cost of popcorn ceiling removal in Milton?', a: 'Ceiling area and height, painted texture, surface damage, access and the finishing scope all affect the estimate. Ask whether repairs, skim coating, primer and paint are included.' },
+ { q: 'Can an old ceiling be scraped immediately?', a: 'Older or unknown materials should be assessed before they are disturbed. Arrange suitable testing or specialist assessment where needed, and share any existing reports before planning removal.' },
+ { q: 'How long does ceiling work take?', a: 'Timing depends on the work area, repairs and drying between stages. Your project schedule should allow for preparation, finishing and painting as applicable.' },
+ { q: 'Is popcorn removal dust-free?', a: 'Removal and sanding can create dust. Discuss containment, floor and furniture protection, extraction and cleanup as part of the work plan.' },
+ { q: 'Can the ceiling be painted after removal?', a: 'Yes. Repairs and smoothing may be needed first. Include primer and painting in the requested scope if you want a complete finished ceiling.' },
+ { q: 'Which Milton areas do you serve?', a: 'We serve Milton neighbourhoods including Old Milton, Dorset Park, Bronte Meadows, Timberlea, Dempsey, Clarke, Beaty, Coates, Willmott, Scott, Harrison, Ford and nearby areas within Milton.' },
 ];
-export default function Page(){ const schema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:QA.map(({q,a})=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}; return(<section className="container-x py-12">
-  <h1 className="text-3xl font-extrabold text-ink">Frequently Asked Questions</h1>
-  <div className="mt-6 divide-y">{QA.map(({q,a})=>(<details key={q} className="py-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-2 text-muted">{a}</p></details>))}</div>
-  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
-</section>); }
+export default function Page() { return <section className="container-x py-12"><h1 className="text-4xl font-extrabold">Milton ceiling and interior finishing questions</h1><JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: QA.map(({q,a}) => ({ '@type': 'Question', name:q, acceptedAnswer: { '@type': 'Answer', text:a } })) }} /><div className="mt-8 divide-y">{QA.map(({q,a}) => <details key={q} className="py-5"><summary className="cursor-pointer font-semibold text-lg">{q}</summary><p className="mt-3 max-w-3xl text-muted">{a}</p></details>)}</div></section>; }

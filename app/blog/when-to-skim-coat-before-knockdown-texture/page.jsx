@@ -12,15 +12,15 @@ const post = {
   date: "2026-04-04",
   dateLabel: "April 4, 2026",
   readTime: "11 min read",
-  image: "/images/blog/knockdown/knockdown-new/calgary-knockdown-ceiling00005.jpg",
-  imageAlt: "Ceiling prep and skim coat context for knockdown texture in Calgary",
+  image: "/images/blog/knockdown/knockdown-new/ceiling-knockdown-ceiling00005.jpg",
+  imageAlt: "Ceiling prep and skim coat context for knockdown texture",
   tags: ["Skim coating", "Prep quality", "Knockdown texture"],
 };
 
 const relatedLinks = [
-  { href: "/calgary/knockdown-ceiling-texture/", label: "Our knockdown ceiling texturing service" },
+  { href: "/services/knockdown-ceiling-texture/", label: "Our knockdown ceiling texturing service" },
   { href: "/blog/fixing-ceiling-imperfections-before-texturing/", label: "Fixing ceiling imperfections" },
-  { href: "/blog/knockdown-ceiling-cost-calgary/", label: "Knockdown ceiling cost in Calgary" },
+  { href: "/blog/knockdown-ceiling-cost-milton/", label: "Knockdown ceiling cost in Milton" },
 ];
 
 export const metadata = {
@@ -43,7 +43,7 @@ export default function Page() {
     publisher: {
       "@type": "Organization",
       name: SITE.brand,
-      logo: { "@type": "ImageObject", url: `${SITE.domain}/logo.jpg` },
+      logo: { "@type": "ImageObject", url: `${SITE.domain}/brand.svg` },
     },
   };
 
@@ -92,13 +92,13 @@ export default function Page() {
           spaces.
         </p>
 
-        <h2>How this leads back to the money page</h2>
+        <h2>Choosing the final texture</h2>
         <p>
-          Once the ceiling is ready, the main commercial destination is{" "}
-          <Link href="/calgary/knockdown-ceiling-texture/" className="link-primary">
+          Once the ceiling is ready, review the options for{" "}
+          <Link href="/services/knockdown-ceiling-texture/" className="link-primary">
             knockdown ceiling texture
           </Link>
-          . The skim coat page owns the prep intent, while the knockdown page owns the finish intent.
+          . Compare the preparation needed with the final texture you want.
         </p>
         <p>
           In other words, skim coating is not the end goal for most homeowners. It is the stage that helps the final
@@ -127,8 +127,8 @@ export default function Page() {
         <p>
           That is why homeowners planning a popcorn-to-knockdown upgrade should not assume the quote can be finalized
           around removal alone. The prep stage in the middle matters just as much. If you are in that situation, read{" "}
-          <Link href="/blog/popcorn-to-knockdown-ceiling-conversion-calgary/" className="link-primary">
-            popcorn to knockdown ceiling conversion in Calgary
+          <Link href="/blog/popcorn-to-knockdown-ceiling-conversion-milton/" className="link-primary">
+            popcorn to knockdown ceiling conversion in Milton
           </Link>
           .
         </p>
@@ -164,8 +164,8 @@ export default function Page() {
         </p>
         <p>
           If you want to understand how that affects price, the next helpful guide is{" "}
-          <Link href="/blog/knockdown-ceiling-cost-calgary/" className="link-primary">
-            knockdown ceiling cost in Calgary
+          <Link href="/blog/knockdown-ceiling-cost-milton/" className="link-primary">
+            knockdown ceiling cost in Milton
           </Link>
           . That page explains why prep work often moves the quote more than the texture step itself.
         </p>

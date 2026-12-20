@@ -1,34 +1,36 @@
 {
-    "name": "popcorn-ceiling-removal-calgary-21.7.7-pro-cloudflare-quote-fix",
-    "version": "21.7.7",
-    "private": true,
-    "scripts": {
-        "dev": "next dev",
-        "build": "next build",
-        "start": "next start",
-        "cf:build": "npx @cloudflare/next-on-pages",
-        "cf:preview": "npx wrangler pages dev .vercel/output/static",
-        "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-        "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-        "postbuild": "next-sitemap"
-    },
-    "dependencies": {
-        "next": "14.2.5",
-        "react": "18.2.0",
-        "react-dom": "18.2.0"
-    },
-    "devDependencies": {
-        "@cloudflare/next-on-pages": "1.13.16",
-        "@opennextjs/cloudflare": "^1.9.1",
-        "@tailwindcss/forms": "0.5.7",
-        "@tailwindcss/typography": "0.5.10",
-        "@types/node": "20.11.19",
-        "@types/react": "18.2.44",
-        "autoprefixer": "10.4.18",
-        "next-sitemap": "^4.2.3",
-        "postcss": "8.4.38",
-        "tailwindcss": "3.4.3",
-        "typescript": "5.4.5",
-        "wrangler": "4.42.0"
-    }
+  "name": "popcorn-ceiling-removal-milton",
+  "version": "21.7.7",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "cf:build": "npx @cloudflare/next-on-pages",
+    "cf:preview": "npx wrangler pages dev .vercel/output/static",
+    "preview": "npm run cf:preview",
+    "deploy": "npm run cf:build && wrangler pages deploy .vercel/output/static --project-name popcorn-ceiling-removal-milton --branch main",
+    "postbuild": "next-sitemap",
+    "typecheck": "tsc --noEmit",
+    "check:site": "node scripts/check-site.mjs"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/next-on-pages": "1.13.16",
+    "@opennextjs/cloudflare": "^1.9.1",
+    "@tailwindcss/forms": "0.5.7",
+    "@tailwindcss/typography": "0.5.10",
+    "@types/node": "20.11.19",
+    "@types/react": "18.2.44",
+    "autoprefixer": "10.4.18",
+    "next-sitemap": "^4.2.3",
+    "postcss": "8.4.38",
+    "tailwindcss": "3.4.3",
+    "typescript": "5.4.5",
+    "wrangler": "4.42.0"
+  }
 }

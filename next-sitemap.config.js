@@ -1,12 +1,8 @@
-/** @type {import('next-sitemap').IConfig} */
 module.exports = {
-    siteUrl: process.env.SITE_URL || "https://popcornceilingremovalcalgary.com",
-    generateRobotsTxt: true, // will also emit robots.txt
-    changefreq: "weekly",
-    priority: 0.7,
-    sitemapSize: 7000,
-    robotsTxtOptions: {
-        policies: [{ userAgent: "*", allow: "/" }],
-        // additionalSitemaps: ['https://popcornceilingremovalcalgary.com/sitemap-cities.xml'],
-    },
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://popcorn-ceiling-removal-milton.pages.dev',
+  generateRobotsTxt: true,
+  exclude: ['/api/*', '/thank-you', '/get-quote', '/milton/knockdown-ceiling-texture', '/milton/ceiling-texture-repair'],
+  autoLastmod: false,
+  generateIndexSitemap: false,
+  robotsTxtOptions: { policies: [{ userAgent: '*', allow: '/', disallow: ['/api/', '/thank-you'] }] },
 };

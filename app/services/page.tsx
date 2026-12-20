@@ -1,45 +1,4 @@
 import Link from 'next/link';
-
-export const metadata = {
-  title: 'Services | Popcorn Ceiling Removal Calgary',
-  description:
-    'Explore services in Calgary: popcorn ceiling removal, knockdown ceiling texture, drywall installation and repair, wallpaper removal, interior painting, and knockdown ceiling repair.',
-  alternates: { canonical: '/services' },
-  openGraph: {
-    title: 'Services | Popcorn Ceiling Removal Calgary',
-    description:
-      'Calgary services: popcorn ceiling removal, drywall installation & repair, wallpaper removal, interior painting, and knockdown ceiling repair.',
-    type: 'website',
-    url: 'https://popcornceilingremovalcalgary.com/services',
-  },
-  twitter: {
-    card: 'summary',
-    title: 'Services | Popcorn Ceiling Removal Calgary',
-    description:
-      'Popcorn ceiling removal, drywall, painting, wallpaper removal, and knockdown repair across Calgary.',
-  },
-};
-const items = [
-  {
-    title: "Knockdown Ceiling Texture",
-    href: "/calgary/knockdown-ceiling-texture",
-  },
-  {
-    title: "Popcorn Ceiling Removal",
-    href: "/services/popcorn-ceiling-removal-calgary",
-  },
-  {
-    title: "Drywall Installation & Repair",
-    href: "/services/drywall-installation",
-  },
-  { title: "Wallpaper Removal", href: "/services/wallpaper-removal" },
-  { title: "Interior Painting", href: "/services/interior-painting" },
-  {
-    title: "Knockdown Ceiling Repair",
-    href: "/services/knockdown-ceiling-repair",
-    label: "Knockdown Ceiling Repair",
-  },
-];
-export default function Page(){ return(<section className="container-x py-12"><h1 className="text-3xl font-extrabold text-ink">Services</h1>
-  <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map(i=>(<li key={i.href} className="card p-6 hover:shadow-md transition"><h2 className="text-lg font-semibold text-ink">{i.title}</h2><p className="text-sm text-muted mt-2">{i.href === "/calgary/knockdown-ceiling-texture" ? "Local Calgary page focused on knockdown ceiling texturing, prep, and conversions." : "Explore the process, prep, and finish quality."}</p><Link href={i.href} className="btn mt-4 border">View</Link></li>))}</ul>
-</section>); }
+import { SERVICES, serviceHref } from '@/data/services';
+export const metadata = { title: 'Ceiling, Drywall & Painting Services in Milton', description: 'Explore popcorn removal, drywall installation and repair, smooth ceilings, knockdown texture, wallpaper removal and interior painting in Milton.', alternates: { canonical: '/services' } };
+export default function Page() { return <section className="container-x py-12"><p className="text-primary-600 font-semibold">Milton, Ontario</p><h1 className="mt-3 text-4xl font-extrabold">Ceiling and interior services</h1><p className="mt-4 max-w-3xl text-lg text-muted">Plan the preparation, repairs and final finish together. Select a service to see what is involved and what to include in your estimate request.</p><div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{SERVICES.map(s => <article key={s.slug} className="card overflow-hidden"><img src={s.image} alt={`${s.name} example`} className="w-full h-48 object-cover" loading="lazy" /><div className="p-6"><h2 className="text-xl font-bold">{s.name}</h2><p className="mt-3 text-muted">{s.summary}</p><Link href={serviceHref(s.slug)} className="inline-block mt-5 font-semibold text-primary-600">Explore {s.name.toLowerCase()} →</Link></div></article>)}</div></section>; }

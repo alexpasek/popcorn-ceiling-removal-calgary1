@@ -12,14 +12,14 @@ const post = {
   date: "2026-04-04",
   dateLabel: "April 4, 2026",
   readTime: "13 min read",
-  image: "/images/blog/knockdown/knockdown-new/calgary-knockdown-ceiling00008.jpg",
-  imageAlt: "Existing knockdown ceiling texture match example in Calgary",
+  image: "/images/blog/knockdown/knockdown-new/ceiling-knockdown-ceiling00008.jpg",
+  imageAlt: "Existing knockdown ceiling texture match example",
   tags: ["Texture matching", "Ceiling repair", "Knockdown ceilings"],
 };
 
 const relatedLinks = [
-  { href: "/calgary/knockdown-ceiling-texture/", label: "Knockdown ceiling texture" },
-  { href: "/calgary/ceiling-texture-repair/", label: "Calgary ceiling texture repair" },
+  { href: "/services/knockdown-ceiling-texture/", label: "Knockdown ceiling texture" },
+  { href: "/services/knockdown-ceiling-repair/", label: "Milton ceiling texture repair" },
   { href: "/blog/fixing-ceiling-imperfections-before-texturing/", label: "Fixing ceiling imperfections first" },
   { href: "/blog/when-to-skim-coat-before-knockdown-texture/", label: "When skim coating is needed" },
 ];
@@ -44,7 +44,7 @@ export default function Page() {
     publisher: {
       "@type": "Organization",
       name: SITE.brand,
-      logo: { "@type": "ImageObject", url: `${SITE.domain}/logo.jpg` },
+      logo: { "@type": "ImageObject", url: `${SITE.domain}/brand.svg` },
     },
   };
 
@@ -129,11 +129,11 @@ export default function Page() {
         </p>
         <p>
           If your project started with one of those problems, it helps to review{" "}
-          <Link href="/blog/knockdown-ceiling-water-damage-repair-calgary/" className="link-primary">
+          <Link href="/blog/knockdown-ceiling-water-damage-repair-milton/" className="link-primary">
             knockdown ceiling water-damage repair
           </Link>{" "}
           and{" "}
-          <Link href="/blog/knockdown-ceiling-pot-light-patch-matching-calgary/" className="link-primary">
+          <Link href="/blog/knockdown-ceiling-pot-light-patch-matching-milton/" className="link-primary">
             pot-light patch matching
           </Link>
           . Those pages explain why matching often expands beyond a simple spot repair.
@@ -144,12 +144,12 @@ export default function Page() {
           Some ceilings start as a patch match and then expand into a broader finish decision because the surrounding
           ceiling is too inconsistent, too damaged, or being updated after popcorn removal. When that happens, the
           commercial next step is{" "}
-          <Link href="/calgary/knockdown-ceiling-texture/" className="link-primary">
+          <Link href="/services/knockdown-ceiling-texture/" className="link-primary">
             knockdown ceiling finish
           </Link>
           . If the scope stays localized, the better local action page is{" "}
-          <Link href="/calgary/ceiling-texture-repair/" className="link-primary">
-            Calgary ceiling texture repair
+          <Link href="/services/knockdown-ceiling-repair/" className="link-primary">
+            Milton ceiling texture repair
           </Link>
           .
         </p>

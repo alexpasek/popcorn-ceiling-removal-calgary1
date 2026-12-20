@@ -6,13 +6,13 @@ export default function BlogArticleLayout({
   relatedLinks = [],
   keyTakeaway,
   whyItMatters,
-  primaryCtaHref = "/calgary/knockdown-ceiling-texture/",
-  primaryCtaLabel = "Knockdown ceiling texture in Calgary",
-  primaryCtaText = "If you want pricing or want to talk through your ceiling project, start with our main Calgary knockdown ceiling page.",
+  primaryCtaHref = "/services/knockdown-ceiling-texture/",
+  primaryCtaLabel = "Knockdown ceiling texture in Milton",
+  primaryCtaText = "If you want pricing or want to talk through your ceiling project, start with our main Milton knockdown ceiling page.",
   children,
 }) {
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <section className="relative overflow-hidden bg-gradient-to-br from-red-50 via-white to-amber-50">
         <div className="container-x py-16">
           <div className="max-w-4xl">
@@ -102,6 +102,6 @@ export default function BlogArticleLayout({
           </aside>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

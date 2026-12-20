@@ -17,5 +17,5 @@
   <path d="M600 388v50" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
   <text x="96" y="100" fill="#991B1B" font-family="Arial, sans-serif" font-size="42" font-weight="700">Pot-Light Changes and Knockdown Patches</text>
   <text x="98" y="494" fill="#334155" font-family="Arial, sans-serif" font-size="30" font-weight="700">Fixture moves leave cut-outs that need patching, re-texturing, and paint blending.</text>
-  <text x="98" y="538" fill="#475569" font-family="Arial, sans-serif" font-size="24">Support visual for Calgary pot-light patch matching content.</text>
+  <text x="98" y="538" fill="#475569" font-family="Arial, sans-serif" font-size="24">Support visual for Milton pot-light patch matching content.</text>
 </svg>

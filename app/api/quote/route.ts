@@ -30,18 +30,29 @@ async function sendViaMailgun(to:string, from:string, subject:string, text:strin
 }
 export async function POST(req: NextRequest){
   try{
-    const body = await req.json();
+    const raw = await req.text();
+    if (raw.length > 16000) return NextResponse.json({ error: 'Please shorten your enquiry.' }, { status: 413 });
+    let body;
+    try { body = JSON.parse(raw); } catch { return NextResponse.json({ error: 'Invalid form data.' }, { status: 400 }); }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) return NextResponse.json({ error: 'Invalid form data.' }, { status: 400 });
     const { name, phone, email, neighborhood, service, sqft, message } = body || {};
-    if(!name || !phone){ return NextResponse.json({ error:'Name and phone are required.' }, { status:400 }); }
-    const spam = isSpam(body); if (spam){ return NextResponse.json({ ok:true }); }
+    if(typeof name !== 'string' || !name.trim() || typeof phone !== 'string' || !phone.trim()){ return NextResponse.json({ error:'Name and phone are required.' }, { status:400 }); }
+    if (Object.values(body).some(value => typeof value !== 'string' || value.length > 4000)) return NextResponse.json({ error: 'Please check the form fields.' }, { status: 400 });
+    const spam = isSpam(body); if (spam) return NextResponse.json({ error: 'Please wait a moment and check your form before submitting.' }, { status: 400 });
     const parts = ['New Quote Request',`Name: ${name}`,`Phone: ${phone}`, email?`Email: ${email}`:null, neighborhood?`Neighborhood: ${neighborhood}`:null, service?`Service: ${service}`:null, sqft?`Approx SqFt: ${sqft}`:null, message?`Message: ${message}`:null].filter(Boolean) as string[];
     const text = parts.join('\n'); const html = parts.map(l=>l.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')).join('<br />');
-    const to = process.env.MAIL_TO || ''; const from = process.env.MAIL_FROM || 'quotes@example.com';
+    const to = process.env.MAIL_TO || ''; const from = process.env.MAIL_FROM || '';
+    if (!to || !from) return NextResponse.json({ error: 'Online enquiries are temporarily unavailable. Please call us.' }, { status: 503 });
     let sent = { ok:false, error:'no provider configured' } as { ok:boolean; error?:string };
-    if (process.env.RESEND_API_KEY) sent = await sendViaResend(to, from, 'New Quote Request - Calgary', text, html);
-    else if (process.env.SENDGRID_API_KEY) sent = await sendViaSendGrid(to, from, 'New Quote Request - Calgary', text, html);
-    else if (process.env.MAILGUN_API_KEY && process.env.MAILGUN_DOMAIN) sent = await sendViaMailgun(to, from, 'New Quote Request - Calgary', text, html);
-    if (!sent.ok) console.log('QUOTE_FALLBACK', { to, from, text, error: sent.error });
+    if (process.env.RESEND_API_KEY) sent = await sendViaResend(to, from, 'New Quote Request - Milton', text, html);
+    else if (process.env.SENDGRID_API_KEY) sent = await sendViaSendGrid(to, from, 'New Quote Request - Milton', text, html);
+    else if (process.env.MAILGUN_API_KEY && process.env.MAILGUN_DOMAIN) sent = await sendViaMailgun(to, from, 'New Quote Request - Milton', text, html);
+    if (!sent.ok) return NextResponse.json({ error: 'Your enquiry could not be delivered. Please call us.' }, { status: 502 });
     return NextResponse.json({ ok:true });
-  }catch(err:any){ return NextResponse.json({ error: err?.message || 'Server error' }, { status:500 }); }
+  }catch(err:any){ return NextResponse.json({ error: 'Your enquiry could not be processed. Please try again or call us.' }, { status:500 }); }
+}
+
+export async function GET() {
+  const provider = process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY || (process.env.MAILGUN_API_KEY && process.env.MAILGUN_DOMAIN);
+  return NextResponse.json({ available: Boolean(provider && process.env.MAIL_TO && process.env.MAIL_FROM) }, { headers: { 'Cache-Control': 'no-store' } });
 }

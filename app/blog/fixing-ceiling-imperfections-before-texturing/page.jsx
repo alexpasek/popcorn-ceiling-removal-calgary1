@@ -12,13 +12,13 @@ const post = {
   date: "2026-04-04",
   dateLabel: "April 4, 2026",
   readTime: "11 min read",
-  image: "/images/blog/knockdown/knockdown-new/calgary-knockdown-ceiling00006.jpg",
-  imageAlt: "Ceiling finish detail after prep and texturing work in Calgary",
+  image: "/images/blog/knockdown/knockdown-new/ceiling-knockdown-ceiling00006.jpg",
+  imageAlt: "Ceiling finish detail after prep and texturing work",
   tags: ["Ceiling prep", "Repairs", "Texture quality"],
 };
 
 const relatedLinks = [
-  { href: "/calgary/knockdown-ceiling-texture/", label: "Knockdown ceiling texture" },
+  { href: "/services/knockdown-ceiling-texture/", label: "Knockdown ceiling texture" },
   { href: "/blog/how-to-match-knockdown-ceiling-texture/", label: "How to match knockdown texture" },
   { href: "/blog/when-to-skim-coat-before-knockdown-texture/", label: "When skim coating is needed" },
 ];
@@ -43,7 +43,7 @@ export default function Page() {
     publisher: {
       "@type": "Organization",
       name: SITE.brand,
-      logo: { "@type": "ImageObject", url: `${SITE.domain}/logo.jpg` },
+      logo: { "@type": "ImageObject", url: `${SITE.domain}/brand.svg` },
     },
   };
 
@@ -140,7 +140,7 @@ export default function Page() {
         </p>
         <p>
           If the imperfection began with water, it helps to look at{" "}
-          <Link href="/blog/knockdown-ceiling-water-damage-repair-calgary/" className="link-primary">
+          <Link href="/blog/knockdown-ceiling-water-damage-repair-milton/" className="link-primary">
             knockdown ceiling water-damage repair
           </Link>{" "}
           so you understand why some repairs become wider than expected.
@@ -154,8 +154,8 @@ export default function Page() {
         </p>
         <p>
           If your ceiling has that type of history, the next guide to review is{" "}
-          <Link href="/blog/knockdown-ceiling-pot-light-patch-matching-calgary/" className="link-primary">
-            pot-light patch matching in Calgary
+          <Link href="/blog/knockdown-ceiling-pot-light-patch-matching-milton/" className="link-primary">
+            pot-light patch matching in Milton
           </Link>
           .
         </p>
@@ -175,7 +175,7 @@ export default function Page() {
         <h2>When the project becomes a texturing job</h2>
         <p>
           Once the ceiling is corrected, the commercial finish page is{" "}
-          <Link href="/calgary/knockdown-ceiling-texture/" className="link-primary">
+          <Link href="/services/knockdown-ceiling-texture/" className="link-primary">
             our knockdown ceiling texturing service
           </Link>
           . That is where the finish choice, cost factors, and conversion path are handled.
@@ -217,11 +217,11 @@ export default function Page() {
         <h2>The smart next step depends on what the ceiling shows</h2>
         <p>
           If the imperfections are mostly local, the next move may be{" "}
-          <Link href="/calgary/ceiling-texture-repair/" className="link-primary">
-            Calgary ceiling texture repair
+          <Link href="/services/knockdown-ceiling-repair/" className="link-primary">
+            Milton ceiling texture repair
           </Link>
           . If the room is being modernized more broadly, the better next step may be{" "}
-          <Link href="/calgary/knockdown-ceiling-texture/" className="link-primary">
+          <Link href="/services/knockdown-ceiling-texture/" className="link-primary">
             knockdown ceiling texture
           </Link>
           . Either way, the prep work should guide the finish choice, not be ignored by it.

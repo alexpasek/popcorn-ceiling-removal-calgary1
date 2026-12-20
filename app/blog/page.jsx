@@ -5,12 +5,12 @@ import { SITE } from "@/data/site";
 export const metadata = {
   title: `Blog | ${SITE.brand}`,
   description:
-    "Local Calgary guides for popcorn ceiling removal, drywall work, pricing, prep, and project planning.",
+    "Local Milton guides for popcorn ceiling removal, drywall work, pricing, prep, and project planning.",
   alternates: { canonical: `${SITE.domain}/blog/` },
   openGraph: {
     title: `Blog | ${SITE.brand}`,
     description:
-      "Local Calgary guides for popcorn ceiling removal, drywall work, pricing, prep, and project planning.",
+      "Local Milton guides for popcorn ceiling removal, drywall work, pricing, prep, and project planning.",
     url: `${SITE.domain}/blog/`,
     type: "website",
   },
@@ -18,13 +18,13 @@ export const metadata = {
     card: "summary_large_image",
     title: `Blog | ${SITE.brand}`,
     description:
-      "Local Calgary guides for popcorn ceiling removal, drywall work, pricing, prep, and project planning.",
+      "Local Milton guides for popcorn ceiling removal, drywall work, pricing, prep, and project planning.",
   },
 };
 
 export default function Page() {
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <section className="relative overflow-hidden bg-gradient-to-br from-red-50 via-white to-amber-50">
         <div className="container-x py-16">
           <div className="max-w-3xl">
@@ -32,11 +32,11 @@ export default function Page() {
               Blog
             </span>
             <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
-              Calgary ceiling and drywall guides
+              Milton ceiling and drywall guides
             </h1>
             <p className="mt-4 text-lg text-muted">
               Practical articles on popcorn ceiling removal costs, drywall
-              installation, prep, finish quality, and quote planning in Calgary.
+              installation, prep, finish quality, and quote planning in Milton.
             </p>
           </div>
         </div>
@@ -83,6 +83,6 @@ export default function Page() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }
